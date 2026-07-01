@@ -1,0 +1,17 @@
+# Maven
+target/
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+
+# Env / secrets — critical, this is where your ANTHROPIC_API_KEY must never leak from
+.env
+*.key
+
+# Test reports (optional — you may want failure-report.md tracked instead, see note below)
