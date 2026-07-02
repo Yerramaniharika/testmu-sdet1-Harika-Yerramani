@@ -1272,3 +1272,228 @@ Your test tried to get user data but the server responded "401 Unauthorized" ins
 
 ---
 
+## invalidLoginShowsError
+
+**Error:**
+```
+org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"css selector","selector":"#email"}
+  (Session info: chrome=149.0.7827.197)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.23.0', revision: '4df0a231af'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '26.0.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [95502ebd0902fc207e64bc799a4ad937, findElement {value=email, using=id}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 149.0.7827.197, chrome: {chromedriverVersion: 149.0.7827.155 (07b52360cc1..., userDataDir: C:\Users\yerra\AppData\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:56112}, goog:processID: 15112, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:56112/devtoo..., se:cdpVersion: 149.0.7827.197, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 95502ebd0902fc207e64bc799a4ad937
+```
+
+**Gemini's Explanation:**
+(1) The test failed because it couldn't find the 'email' input field (`id="email"`) on the webpage. This likely means the element hadn't fully loaded and become visible when the test tried to interact with it, or the element's ID on the page is actually different.
+
+(2) Add an explicit wait before attempting to find the element, ensuring it's visible. For example, in Java:
+`new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.visibilityOfElementLocated(By.id("email")));`
+
+---
+
+## validLoginSucceeds
+
+**Error:**
+```
+org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"css selector","selector":"#email"}
+  (Session info: chrome=149.0.7827.197)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.23.0', revision: '4df0a231af'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '26.0.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [7d3a8606b2e4fba5a6112207e5118d31, findElement {value=email, using=id}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 149.0.7827.197, chrome: {chromedriverVersion: 149.0.7827.155 (07b52360cc1..., userDataDir: C:\Users\yerra\AppData\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:55869}, goog:processID: 30384, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:55869/devtoo..., se:cdpVersion: 149.0.7827.197, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 7d3a8606b2e4fba5a6112207e5118d31
+```
+
+**Gemini's Explanation:**
+**What likely broke:**
+Your test tried to find and interact with an email input field, expecting it to have the ID `email` (`#email`). However, that element wasn't present or visible on the web page when the test looked for it. This often happens if the page hasn't fully loaded, or if the element's ID changed.
+
+**Concrete fix:**
+Add an explicit wait (e.g., `WebDriverWait`) before attempting to locate the `#email` element. This ensures the page fully loads and the element is visible before the test tries to interact with it.
+
+---
+
+## dashboardTitleMatchesExpected_INTENTIONAL_FAIL
+
+**Error:**
+```
+java.lang.AssertionError: expected [This Title Does Not Exist] but found [The Internet]
+```
+
+**Gemini's Explanation:**
+(1) **What likely broke:** Your test expected the web page to have the title "This Title Does Not Exist", but it found "The Internet" instead. The test name `_INTENTIONAL_FAIL` suggests this mismatch and subsequent failure was deliberate and expected.
+
+(2) **Concrete fix:** If this test is no longer meant to fail and should pass, update the expected title in your test code from "This Title Does Not Exist" to "The Internet".
+
+---
+
+## createUser_returns201
+
+**Error:**
+```
+java.lang.AssertionError: 1 expectation failed.
+Expected status code <201> but was <401>.
+
+```
+
+**Gemini's Explanation:**
+The test expected to successfully create a user, indicated by a '201 Created' status. However, the API responded with '401 Unauthorized'. This means the request didn't include valid authentication credentials, like an API key or a login token, preventing the server from processing the user creation.
+
+**Concrete Fix:** Ensure the test's API request includes the necessary, valid authentication credentials (e.g., an API key or bearer token) in the request headers.
+
+---
+
+## getNonExistentUser_returns404_INTENTIONAL_FAIL
+
+**Error:**
+```
+java.lang.AssertionError: 1 expectation failed.
+Expected status code <200> but was <401>.
+
+```
+
+**Gemini's Explanation:**
+The test failed because your API request was `401` (Unauthorized), likely missing required authentication credentials like an API token or session cookie. This prevented the API from processing the request to either find a user (which would be `200`) or correctly respond with `404` for a non-existent one. The test itself also incorrectly expected `200` instead of `404` per its name.
+
+**Fix:** Add valid authentication (e.g., an `Authorization` header with a token) to your API request. Then, update the test's assertion to `Expected status code <404>` to match its `getNonExistentUser_returns404` intent.
+
+---
+
+## getSingleUser_returnsCorrectSchema
+
+**Error:**
+```
+java.lang.AssertionError: 1 expectation failed.
+Expected status code <200> but was <401>.
+
+```
+
+**Gemini's Explanation:**
+**What likely broke:**
+Your test tried to access an API endpoint to get user data, expecting success (status 200). However, the API responded with 401 (Unauthorized). This indicates the request lacked the necessary authentication, such as a valid API key or access token, to access that protected resource.
+
+**Concrete Fix:**
+Modify your test to include the required authentication credentials (e.g., add an `Authorization` header with a valid bearer token or API key) in the API request.
+
+---
+
+## invalidLoginShowsError
+
+**Error:**
+```
+org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"css selector","selector":"#email"}
+  (Session info: chrome=149.0.7827.197)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.23.0', revision: '4df0a231af'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '26.0.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [8a55e8f85eee4da61033e1cd34f70ad9, findElement {value=email, using=id}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 149.0.7827.197, chrome: {chromedriverVersion: 149.0.7827.155 (07b52360cc1..., userDataDir: C:\Users\yerra\AppData\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:51897}, goog:processID: 29740, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:51897/devtoo..., se:cdpVersion: 149.0.7827.197, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 8a55e8f85eee4da61033e1cd34f70ad9
+```
+
+**Gemini's Explanation:**
+**What likely broke:**
+The test failed because Selenium couldn't locate an element with the ID 'email' (likely an input field) on the webpage. This usually means the element hadn't fully loaded, wasn't yet visible, or the test navigated to the wrong page when it attempted to find it.
+
+**Concrete fix:**
+Add an explicit wait (e.g., `WebDriverWait` with `ExpectedConditions.visibilityOfElementLocated(By.id("email"))`) before trying to find the 'email' element. This will make Selenium wait for the element to appear and become interactive.
+
+---
+
+## validLoginSucceeds
+
+**Error:**
+```
+org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"css selector","selector":"#email"}
+  (Session info: chrome=149.0.7827.197)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.23.0', revision: '4df0a231af'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '26.0.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [e6cf2eca23965725aec6ce0c8fac7965, findElement {value=email, using=id}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 149.0.7827.197, chrome: {chromedriverVersion: 149.0.7827.155 (07b52360cc1..., userDataDir: C:\Users\yerra\AppData\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:58966}, goog:processID: 23176, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:58966/devtoo..., se:cdpVersion: 149.0.7827.197, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: e6cf2eca23965725aec6ce0c8fac7965
+```
+
+**Gemini's Explanation:**
+**What likely broke:**
+The test failed because Selenium couldn't find the 'email' input field on the webpage. This usually means the element wasn't visible or hadn't loaded yet when Selenium tried to locate it, or its ID has changed on the application's login page, or the test navigated to an incorrect page.
+
+**Concrete fix:**
+Add an explicit wait for the element to be present before interacting with it. For example, use `new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.presenceOfElementLocated(By.id("email")));` This gives the page time to load the 'email' field, preventing timing issues.
+
+---
+
+## dashboardTitleMatchesExpected_INTENTIONAL_FAIL
+
+**Error:**
+```
+java.lang.AssertionError: expected [This Title Does Not Exist] but found [The Internet]
+```
+
+**Gemini's Explanation:**
+[ERROR: Unexpected Gemini response: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 42.608871844s.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Learn more about Gemini API quotas",
+            "url": "https://ai.google.dev/gemini-api/docs/rate-limits"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.QuotaFailure",
+        "violations": [
+          {
+            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",
+            "quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",
+            "quotaDimensions": {
+              "location": "global",
+              "model": "gemini-2.5-flash"
+            },
+            "quotaValue": "20"
+          }
+        ]
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.RetryInfo",
+        "retryDelay": "42s"
+      }
+    ]
+  }
+}
+]
+
+---
+
+## getNonExistentPost_returns200_INTENTIONAL_FAIL
+
+**Error:**
+```
+java.lang.AssertionError: 1 expectation failed.
+Expected status code <200> but was <404>.
+
+```
+
+**Gemini's Explanation:**
+Here's what likely broke and a fix:
+
+1.  **What broke:** The test expected the API to return a `200` status code for a non-existent post, but the API correctly responded with `404` (Not Found). The test's expectation is likely incorrect, as `404` is the standard response for missing resources.
+
+2.  **Concrete fix:** Update the test's assertion to expect a `404` status code instead of `200`.
+
+---
+
