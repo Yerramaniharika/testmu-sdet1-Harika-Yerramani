@@ -1,4 +1,3 @@
-ai\ClaudeApiClient.class
 tests\DashboardTests.class
 ai\FailureExplainerListener.class
 pages\LoginPage.class
@@ -6,3 +5,4 @@ tests\LoginTests.class
 tests\ApiTests.class
 pages\DashboardPage.class
 utils\ScreenshotUtil.class
+ai\LLMApiClient.class

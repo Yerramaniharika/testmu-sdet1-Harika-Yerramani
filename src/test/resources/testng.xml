@@ -1,10 +1,13 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="SampleSuite">
-    <test name="SampleTests">
-        <classes>
-            <class name="tests.LoginTests"/>
-            <class name="tests.DashboardTests"/>
-            <class name="tests.ApiTests"/>
-        </classes>
-    </test>
+<suite name="TestMuSuite">
+  <listeners>
+    <listener class-name="ai.FailureExplainerListener"/>
+  </listeners>
+  <test name="AllTests">
+    <classes>
+      <class name="tests.LoginTests"/>
+      <class name="tests.DashboardTests"/>
+      <class name="tests.ApiTests"/>
+    </classes>
+  </test>
 </suite>
